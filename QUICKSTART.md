@@ -28,8 +28,13 @@ python3 cli/doc_scraper.py --name react --url https://react.dev/
 ### Step 3: Enhance SKILL.md (Recommended)
 
 ```bash
+<<<<<<< Updated upstream
 # LOCAL enhancement (no API key, uses Claude Code Max)
 python3 cli/enhance_skill_local.py output/godot/
+=======
+# LOCAL enhancement (uses Zhipu AI)
+python3 enhance_skill_local.py output/godot/
+>>>>>>> Stashed changes
 ```
 
 **This takes 60 seconds and dramatically improves the SKILL.md quality!**
@@ -40,7 +45,7 @@ python3 cli/enhance_skill_local.py output/godot/
 python3 cli/package_skill.py output/godot/
 ```
 
-**Done!** You now have `godot.zip` ready to use.
+**Done!** You now have `godot.zip` ready to use with Zhipu AI.
 
 ---
 
@@ -99,7 +104,7 @@ python3 cli/doc_scraper.py --config configs/react.json --enhance-local
 # 3. Package
 python3 cli/package_skill.py output/react/
 
-# 4. Use react.zip in Claude!
+# 4. Use react.zip in Zhipu AI!
 ```
 
 **Alternative: Enhancement after scraping**

@@ -9,24 +9,24 @@
 [![Tested](https://img.shields.io/badge/Tests-142%20Passing-brightgreen.svg)](tests/)
 [![Project Board](https://img.shields.io/badge/Project-Board-purple.svg)](https://github.com/users/yusufkaraaslan/projects/2)
 
-**Automatically convert any documentation website into a Claude AI skill in minutes.**
+**Automatically convert any documentation website into a skill for multiple LLM providers in minutes.**
 
 > 📋 **[View Development Roadmap & Tasks](https://github.com/users/yusufkaraaslan/projects/2)** - 134 tasks across 10 categories, pick any to contribute!
 
 ## What is Skill Seeker?
 
-Skill Seeker is an automated tool that transforms any documentation website into a production-ready [Claude AI skill](https://claude.ai). Instead of manually reading and summarizing documentation, Skill Seeker:
+Skill Seeker is an automated tool that transforms any documentation website into a production-ready skill for multiple LLM providers (Zhipu AI, OpenAI, Anthropic, and more). Instead of manually reading and summarizing documentation, Skill Seeker:
 
 1. **Scrapes** documentation websites automatically
 2. **Organizes** content into categorized reference files
 3. **Enhances** with AI to extract best examples and key concepts
 4. **Packages** everything into an uploadable `.zip` file for Claude
 
-**Result:** Get comprehensive Claude skills for any framework, API, or tool in 20-40 minutes instead of hours of manual work.
+**Result:** Get comprehensive skills for any framework, API, or tool in 20-40 minutes instead of hours of manual work, with support for multiple LLM providers.
 
 ## Why Use This?
 
-- 🎯 **For Developers**: Quickly create Claude skills for your favorite frameworks (React, Vue, Django, etc.)
+- 🎯 **For Developers**: Quickly create skills for your favorite frameworks (React, Vue, Django, etc.) with your preferred LLM provider
 - 🎮 **For Game Devs**: Generate skills for game engines (Godot, Unity documentation, etc.)
 - 🔧 **For Teams**: Create internal documentation skills for your company's APIs
 - 📚 **For Learners**: Build comprehensive reference skills for technologies you're learning
@@ -47,9 +47,14 @@ Skill Seeker is an automated tool that transforms any documentation website into
 ✅ **8 Ready-to-Use Presets** - Godot, React, Vue, Django, FastAPI, and more
 ✅ **Smart Categorization** - Automatically organizes content by topic
 ✅ **Code Language Detection** - Recognizes Python, JavaScript, C++, GDScript, etc.
+<<<<<<< Updated upstream
 ✅ **No API Costs** - FREE local enhancement using Claude Code Max
 ✅ **Checkpoint/Resume** - Never lose progress on long scrapes
 ✅ **Parallel Scraping** - Process multiple skills simultaneously
+=======
+✅ **Multiple LLM Support** - Works with Zhipu AI, OpenAI, Anthropic, DeepSeek, and more
+✅ **No API Costs** - FREE local enhancement using compatible tools
+>>>>>>> Stashed changes
 ✅ **Caching System** - Scrape once, rebuild instantly
 ✅ **Fully Tested** - 142 tests with 100% pass rate
 
@@ -77,7 +82,7 @@ pip3 install requests beautifulsoup4
 # Generate a React skill in one command
 python3 cli/doc_scraper.py --config configs/react.json --enhance-local
 
-# Upload output/react.zip to Claude - Done!
+# Upload output/react.zip to Zhipu AI - Done!
 ```
 
 **Time:** ~25 minutes | **Quality:** Production-ready | **Cost:** Free
@@ -126,8 +131,8 @@ graph LR
     C --> F[Organized References]
     D --> F
     F --> E
-    E --> G[Claude Skill .zip]
-    G --> H[Upload to Claude AI]
+    E --> G[Zhipu AI Skill .zip]
+    G --> H[Upload to Zhipu AI]
 ```
 
 1. **Scrape**: Extracts all pages from documentation
@@ -428,23 +433,41 @@ python3 cli/doc_scraper.py --config configs/react.json --skip-scrape
 
 ```bash
 # Option 1: During scraping (API-based, requires API key)
+<<<<<<< Updated upstream
 pip3 install anthropic
 export ANTHROPIC_API_KEY=sk-ant-...
 python3 cli/doc_scraper.py --config configs/react.json --enhance
 
 # Option 2: During scraping (LOCAL, no API key - uses Claude Code Max)
 python3 cli/doc_scraper.py --config configs/react.json --enhance-local
+=======
+pip3 install openai
+export ZHIPU_API_KEY=your-zhipu-api-key
+python3 doc_scraper.py --config configs/react.json --enhance
+
+# Option 2: During scraping (LOCAL, no API key - uses Zhipu AI)
+python3 doc_scraper.py --config configs/react.json --enhance-local
+>>>>>>> Stashed changes
 
 # Option 3: After scraping (API-based, standalone)
 python3 cli/enhance_skill.py output/react/
 
 # Option 4: After scraping (LOCAL, no API key, standalone)
+<<<<<<< Updated upstream
 python3 cli/enhance_skill_local.py output/react/
+=======
+python3 enhance_skill_local.py output/react/
+
+# Option 5: Using different LLM providers
+python3 enhance_skill.py output/react/ --provider openai
+python3 enhance_skill.py output/react/ --provider anthropic
+python3 enhance_skill.py --list-providers  # See all available providers
+>>>>>>> Stashed changes
 ```
 
 **What it does:**
 - Reads your reference documentation
-- Uses Claude to generate an excellent SKILL.md
+- Uses Zhipu AI to generate an excellent SKILL.md
 - Extracts best code examples (5-10 practical examples)
 - Creates comprehensive quick reference
 - Adds domain-specific key concepts
@@ -453,8 +476,8 @@ python3 cli/enhance_skill_local.py output/react/
 - **Quality:** Transforms 75-line templates into 500+ line comprehensive guides
 
 **LOCAL Enhancement (Recommended):**
-- Uses your Claude Code Max plan (no API costs)
-- Opens new terminal with Claude Code
+- Uses your Zhipu AI plan (no API costs)
+- Opens new terminal with Zhipu AI
 - Analyzes reference files automatically
 - Takes 30-60 seconds
 - Quality: 9/10 (comparable to API version)
@@ -828,6 +851,7 @@ python3 cli/doc_scraper.py --config configs/godot.json
 
 ## 📚 Documentation
 
+<<<<<<< Updated upstream
 ### Getting Started
 - **[BULLETPROOF_QUICKSTART.md](BULLETPROOF_QUICKSTART.md)** - 🎯 **START HERE** if you're new!
 - **[QUICKSTART.md](QUICKSTART.md)** - Quick start for experienced users
@@ -841,6 +865,14 @@ python3 cli/doc_scraper.py --config configs/godot.json
 
 ### Technical
 - **[docs/CLAUDE.md](docs/CLAUDE.md)** - Technical architecture
+=======
+- **[QUICKSTART.md](QUICKSTART.md)** - Get started in 3 steps
+- **[LLM_PROVIDER_GUIDE.md](LLM_PROVIDER_GUIDE.md)** - LLM provider configuration guide
+- **[ZHIPU_AI_SETUP.md](ZHIPU_AI_SETUP.md)** - Zhipu AI setup guide
+- **[docs/ENHANCEMENT.md](docs/ENHANCEMENT.md)** - AI enhancement guide
+- **[docs/UPLOAD_GUIDE.md](docs/UPLOAD_GUIDE.md)** - How to upload skills to Zhipu AI
+- **[docs/ZHIPU_AI.md](docs/ZHIPU_AI.md)** - Technical architecture
+>>>>>>> Stashed changes
 - **[STRUCTURE.md](STRUCTURE.md)** - Repository structure
 
 ## 🎮 Ready?
@@ -862,4 +894,4 @@ MIT License - see [LICENSE](LICENSE) file for details
 
 ---
 
-Happy skill building! 🚀
+Happy skill building with Zhipu AI! 🚀

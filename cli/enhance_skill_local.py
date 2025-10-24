@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-SKILL.md Enhancement Script (Local - Using Claude Code)
-Opens a new terminal with Claude Code to enhance SKILL.md, then reports back.
-No API key needed - uses your existing Claude Code Max plan!
+SKILL.md Enhancement Script (Local - Using Zhipu AI)
+Opens a new terminal with Zhipu AI to enhance SKILL.md, then reports back.
+No API key needed - uses your existing Zhipu AI plan!
 
 Usage:
     python3 cli/enhance_skill_local.py output/steam-inventory/
@@ -161,21 +161,27 @@ First, backup the original to: {self.skill_md_path.with_suffix('.md.backup').abs
 
         print(f"  ✓ Prompt saved ({len(prompt):,} characters)\n")
 
-        # Launch Claude Code in new terminal
-        print("🚀 Launching Claude Code in new terminal...")
+        # Launch Zhipu AI in new terminal
+        print("🚀 Launching Zhipu AI in new terminal...")
         print("   This will:")
         print("   1. Open a new terminal window")
-        print("   2. Run Claude Code with the enhancement task")
-        print("   3. Claude will read the docs and enhance SKILL.md")
+        print("   2. Run Zhipu AI with the enhancement task")
+        print("   3. Zhipu AI will read the docs and enhance SKILL.md")
         print("   4. Terminal will auto-close when done")
         print()
 
         # Create a shell script to run in the terminal
         shell_script = f'''#!/bin/bash
-claude {prompt_file}
+echo "请使用智谱AI工具来处理以下文件:"
+echo "文件路径: {prompt_file}"
 echo ""
-echo "✅ Enhancement complete!"
-echo "Press any key to close..."
+echo "请打开智谱AI工具(如Cursor或其他支持智谱AI的工具)，然后:"
+echo "1. 设置API端点为: https://open.bigmodel.cn/api/coding/paas/v4"
+echo "2. 使用您的智谱AI API密钥"
+echo "3. 选择GLM-4.6模型"
+echo "4. 处理上述文件中的内容"
+echo ""
+echo "✅ 处理完成后，按任意键关闭此窗口..."
 read -n 1
 rm {prompt_file}
 '''
@@ -199,12 +205,12 @@ rm {prompt_file}
         else:
             print("⚠️  Auto-launch only works on macOS")
             print(f"\nManually run this command in a new terminal:")
-            print(f"  claude '{prompt_file}'")
+            print(f"  请使用智谱AI工具处理文件: {prompt_file}")
             print(f"\nThen delete the prompt file:")
             print(f"  rm '{prompt_file}'")
             return False
 
-        print("✅ New terminal launched with Claude Code!")
+        print("✅ New terminal launched with Zhipu AI instructions!")
         print()
         print("📊 Status:")
         print(f"  - Prompt file: {prompt_file}")
@@ -212,7 +218,7 @@ rm {prompt_file}
         print(f"  - SKILL.md will be saved to: {self.skill_md_path.absolute()}")
         print(f"  - Original backed up to: {self.skill_md_path.with_suffix('.md.backup').absolute()}")
         print()
-        print("⏳ Wait for Claude Code to finish in the other terminal...")
+        print("⏳ Wait for Zhipu AI processing to finish in the other terminal...")
         print("   (Usually takes 30-60 seconds)")
         print()
         print("💡 When done:")

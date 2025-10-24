@@ -164,7 +164,7 @@ class DocToSkillConverter:
         main = soup.select_one(main_selector)
         
         if not main:
-            print(f"⚠ No content: {url}")
+            print(f"No content: {url}")
             return page
         
         # Extract headings with better structure
@@ -317,11 +317,15 @@ class DocToSkillConverter:
                 time.sleep(rate_limit)
 
         except Exception as e:
+<<<<<<< Updated upstream:cli/doc_scraper.py
             if self.workers > 1:
                 with self.lock:
                     print(f"  ✗ Error on {url}: {e}")
             else:
                 print(f"  ✗ Error: {e}")
+=======
+            print(f"  Error: {e}")
+>>>>>>> Stashed changes:doc_scraper.py
     
     def scrape_all(self):
         """Scrape all pages (supports parallel scraping)"""
@@ -342,6 +346,7 @@ class DocToSkillConverter:
             print()
 
         max_pages = self.config.get('max_pages', 500)
+<<<<<<< Updated upstream:cli/doc_scraper.py
 
         # Handle unlimited mode
         if max_pages is None or max_pages == -1:
@@ -465,6 +470,23 @@ class DocToSkillConverter:
         else:
             print(f"\n✅ Scraped {len(self.visited_urls)} pages")
             self.save_summary()
+=======
+        
+        while self.pending_urls and len(self.visited_urls) < max_pages:
+            url = self.pending_urls.popleft()
+            
+            if url in self.visited_urls:
+                continue
+            
+            self.visited_urls.add(url)
+            self.scrape_page(url)
+            
+            if len(self.visited_urls) % 10 == 0:
+                print(f"  [{len(self.visited_urls)} pages]")
+        
+        print(f"\nScraped {len(self.visited_urls)} pages")
+        self.save_summary()
+>>>>>>> Stashed changes:doc_scraper.py
     
     def save_summary(self):
         """Save scraping summary"""
@@ -491,7 +513,7 @@ class DocToSkillConverter:
                 with open(json_file, 'r', encoding='utf-8') as f:
                     pages.append(json.load(f))
             except Exception as e:
-                print(f"⚠ Error loading {json_file}: {e}")
+                print(f"Error loading {json_file}: {e}")
         
         return pages
     
@@ -637,7 +659,7 @@ class DocToSkillConverter:
         with open(filepath, 'w', encoding='utf-8') as f:
             f.write('\n'.join(lines))
         
-        print(f"  ✓ {category}.md ({len(pages)} pages)")
+        print(f"  {category}.md ({len(pages)} pages)")
     
     def create_enhanced_skill_md(self, categories, quick_ref):
         """Create SKILL.md with actual examples (IMPROVED)"""
@@ -755,7 +777,7 @@ To refresh this skill with updated documentation:
         with open(filepath, 'w', encoding='utf-8') as f:
             f.write(content)
         
-        print(f"  ✓ SKILL.md (enhanced with {len(example_codes)} examples)")
+        print(f"  SKILL.md (enhanced with {len(example_codes)} examples)")
     
     def create_index(self, categories):
         """Create navigation index"""
@@ -772,7 +794,7 @@ To refresh this skill with updated documentation:
         with open(filepath, 'w', encoding='utf-8') as f:
             f.write('\n'.join(lines))
         
-        print("  ✓ index.md")
+        print("  index.md")
     
     def build_skill(self):
         """Build the skill from scraped data"""
@@ -785,20 +807,20 @@ To refresh this skill with updated documentation:
         pages = self.load_scraped_data()
         
         if not pages:
-            print("✗ No scraped data found!")
+            print("No scraped data found!")
             return False
         
-        print(f"  ✓ Loaded {len(pages)} pages\n")
+        print(f"  Loaded {len(pages)} pages\n")
         
         # Categorize
         print("Categorizing pages...")
         categories = self.smart_categorize(pages)
-        print(f"  ✓ Created {len(categories)} categories\n")
+        print(f"  Created {len(categories)} categories\n")
         
         # Generate quick reference
         print("Generating quick reference...")
         quick_ref = self.generate_quick_reference(pages)
-        print(f"  ✓ Extracted {len(quick_ref)} patterns\n")
+        print(f"  Extracted {len(quick_ref)} patterns\n")
         
         # Create reference files
         print("Creating reference files...")
@@ -813,7 +835,7 @@ To refresh this skill with updated documentation:
         print("Creating SKILL.md...")
         self.create_enhanced_skill_md(categories, quick_ref)
         
-        print(f"\n✅ Skill built: {self.skill_dir}/")
+        print(f"\nSkill built: {self.skill_dir}/")
         return True
 
 
@@ -991,7 +1013,7 @@ def check_existing_data(name):
     """Check if scraped data already exists"""
     data_dir = f"output/{name}_data"
     if os.path.exists(data_dir) and os.path.exists(f"{data_dir}/summary.json"):
-        with open(f"{data_dir}/summary.json", 'r') as f:
+        with open(f"{data_dir}/summary.json", 'r', encoding='utf-8') as f:
             summary = json.load(f)
         return True, summary.get('total_pages', 0)
     return False, 0
@@ -999,7 +1021,7 @@ def check_existing_data(name):
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Convert documentation websites to Claude skills',
+        description='Convert documentation websites to Zhipu AI skills',
         formatter_class=argparse.RawDescriptionHelpFormatter
     )
     
@@ -1018,10 +1040,13 @@ def main():
     parser.add_argument('--dry-run', action='store_true',
                        help='Preview what will be scraped without actually scraping')
     parser.add_argument('--enhance', action='store_true',
-                       help='Enhance SKILL.md using Claude API after building (requires API key)')
+                       help='Enhance SKILL.md using LLM API after building (requires API key)')
     parser.add_argument('--enhance-local', action='store_true',
-                       help='Enhance SKILL.md using Claude Code in new terminal (no API key needed)')
+                       help='Enhance SKILL.md using LLM in new terminal (no API key needed)')
+    parser.add_argument('--provider', type=str,
+                       help='LLM provider to use for enhancement (zhipu, anthropic, openai, etc.)')
     parser.add_argument('--api-key', type=str,
+<<<<<<< Updated upstream:cli/doc_scraper.py
                        help='Anthropic API key for --enhance (or set ANTHROPIC_API_KEY)')
     parser.add_argument('--resume', action='store_true',
                        help='Resume from last checkpoint (for interrupted scrapes)')
@@ -1033,6 +1058,11 @@ def main():
                        help='Number of parallel workers for faster scraping (default: 1, max: 10)')
     parser.add_argument('--no-rate-limit', action='store_true',
                        help='Disable rate limiting completely (same as --rate-limit 0)')
+=======
+                       help='API key for --enhance (or set appropriate environment variable)')
+    parser.add_argument('--llm-config', type=str, default='api_config.json',
+                       help='Path to LLM API configuration file (default: api_config.json)')
+>>>>>>> Stashed changes:doc_scraper.py
 
     args = parser.parse_args()
 
@@ -1101,7 +1131,7 @@ def main():
     exists, page_count = check_existing_data(config['name'])
 
     if exists and not args.skip_scrape:
-        print(f"\n✓ Found existing data: {page_count} pages")
+        print(f"\nFound existing data: {page_count} pages")
         response = input("Use existing data? (y/n): ").strip().lower()
         if response == 'y':
             args.skip_scrape = True
@@ -1134,8 +1164,13 @@ def main():
             if response != 'y':
                 return
     else:
+<<<<<<< Updated upstream:cli/doc_scraper.py
         print(f"\n⏭️  Skipping scrape, using existing data")
 
+=======
+        print(f"\nSkipping scrape, using existing data")
+    
+>>>>>>> Stashed changes:doc_scraper.py
     # Build skill
     success = converter.build_skill()
 
@@ -1145,37 +1180,65 @@ def main():
     # Optional enhancement with Claude API
     if args.enhance:
         print(f"\n{'='*60}")
-        print(f"ENHANCING SKILL.MD WITH CLAUDE API")
+        print(f"ENHANCING SKILL.MD WITH LLM API")
         print(f"{'='*60}\n")
 
         try:
             import subprocess
+<<<<<<< Updated upstream:cli/doc_scraper.py
             enhance_cmd = ['python3', 'cli/enhance_skill.py', f'output/{config["name"]}/']
+=======
+            enhance_cmd = ['python3', 'enhance_skill.py', f'output/{config["name"]}/']
+            if args.provider:
+                enhance_cmd.extend(['--provider', args.provider])
+>>>>>>> Stashed changes:doc_scraper.py
             if args.api_key:
                 enhance_cmd.extend(['--api-key', args.api_key])
+            enhance_cmd.extend(['--config', args.llm_config])
 
             result = subprocess.run(enhance_cmd, check=True)
             if result.returncode == 0:
-                print("\n✅ Enhancement complete!")
+                print("\nEnhancement complete!")
         except subprocess.CalledProcessError:
-            print("\n⚠ Enhancement failed, but skill was still built")
+            print("\nEnhancement failed, but skill was still built")
         except FileNotFoundError:
+<<<<<<< Updated upstream:cli/doc_scraper.py
             print("\n⚠ enhance_skill.py not found. Run manually:")
             print(f"  python3 cli/enhance_skill.py output/{config['name']}/")
+=======
+            print("\nenhance_skill.py not found. Run manually:")
+            cmd = f"python3 enhance_skill.py output/{config['name']}/"
+            if args.provider:
+                cmd += f" --provider {args.provider}"
+            if args.api_key:
+                cmd += f" --api-key {args.api_key}"
+            cmd += f" --config {args.llm_config}"
+            print(f"  {cmd}")
+>>>>>>> Stashed changes:doc_scraper.py
 
-    # Optional enhancement with Claude Code (local, no API key)
+    # Optional enhancement with LLM using config file
     if args.enhance_local:
         print(f"\n{'='*60}")
-        print(f"ENHANCING SKILL.MD WITH CLAUDE CODE (LOCAL)")
+        print(f"ENHANCING SKILL.MD WITH LLM (LOCAL)")
         print(f"{'='*60}\n")
 
         try:
             import subprocess
+<<<<<<< Updated upstream:cli/doc_scraper.py
             enhance_cmd = ['python3', 'cli/enhance_skill_local.py', f'output/{config["name"]}/']
             subprocess.run(enhance_cmd, check=True)
+=======
+            enhance_cmd = ['python3', 'enhance_skill.py', f'output/{config["name"]}/']
+            # 不再需要传递 --config 参数，因为默认就是 api_config.json
+            
+            result = subprocess.run(enhance_cmd, check=True)
+            if result.returncode == 0:
+                print("\n✅ Enhancement complete!")
+>>>>>>> Stashed changes:doc_scraper.py
         except subprocess.CalledProcessError:
-            print("\n⚠ Enhancement failed, but skill was still built")
+            print("\nEnhancement failed, but skill was still built")
         except FileNotFoundError:
+<<<<<<< Updated upstream:cli/doc_scraper.py
             print("\n⚠ enhance_skill_local.py not found. Run manually:")
             print(f"  python3 cli/enhance_skill_local.py output/{config['name']}/")
 
@@ -1185,9 +1248,23 @@ def main():
     if not args.enhance and not args.enhance_local:
         print(f"\n💡 Optional: Enhance SKILL.md with Claude:")
         print(f"  API-based:  python3 cli/enhance_skill.py output/{config['name']}/")
+=======
+            print("\n⚠ enhance_skill.py not found. Run manually:")
+            cmd = f"python3 enhance_skill.py output/{config['name']}/ --config {args.llm_config}"
+            print(f"  {cmd}")
+
+    print(f"\nPackage your skill:")
+    print(f"  python3 /mnt/skills/examples/skill-creator/scripts/package_skill.py output/{config['name']}/")
+
+    if not args.enhance and not args.enhance_local:
+        print(f"\nOptional: Enhance SKILL.md with LLM:")
+        print(f"  API-based:  python3 enhance_skill.py output/{config['name']}/")
+>>>>>>> Stashed changes:doc_scraper.py
         print(f"              or re-run with: --enhance")
         print(f"  Local (no API key): python3 cli/enhance_skill_local.py output/{config['name']}/")
         print(f"                      or re-run with: --enhance-local")
+        print(f"\n  To see all available providers:")
+        print(f"  python3 enhance_skill.py --list-providers")
 
 
 if __name__ == "__main__":

@@ -41,7 +41,7 @@ Skill_Seekers/
 │   └── test_scraper_features.py
 │
 ├── 📚 docs/                       # Detailed documentation
-│   ├── CLAUDE.md                  # Technical architecture
+│   ├── ZHIPU_AI.md                # Technical architecture
 │   ├── ENHANCEMENT.md             # AI enhancement guide
 │   ├── USAGE.md                   # Complete usage guide
 │   ├── TESTING.md                 # Testing guide

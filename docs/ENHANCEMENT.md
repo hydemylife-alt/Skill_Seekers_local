@@ -1,8 +1,8 @@
 # AI-Powered SKILL.md Enhancement
 
 Two scripts are available to dramatically improve your SKILL.md file:
-1. **`enhance_skill_local.py`** - Uses Claude Code Max (no API key, **recommended**)
-2. **`enhance_skill.py`** - Uses Anthropic API (~$0.15-$0.30 per skill)
+1. **`enhance_skill_local.py`** - Uses Zhipu AI (no API key, **recommended**)
+2. **`enhance_skill.py`** - Uses Zhipu AI API (~$0.15-$0.30 per skill)
 
 Both analyze reference documentation and extract the best examples and guidance.
 
@@ -14,7 +14,7 @@ Both analyze reference documentation and extract the best examples and guidance.
 - Generic "When to Use" triggers
 - Doesn't highlight key features
 
-**Solution:** Let Claude read your reference docs and create a much better SKILL.md with:
+**Solution:** Let Zhipu AI read your reference docs and create a much better SKILL.md with:
 - ✅ Best code examples extracted from documentation
 - ✅ Practical quick reference with real patterns
 - ✅ Domain-specific guidance
@@ -23,7 +23,7 @@ Both analyze reference documentation and extract the best examples and guidance.
 
 ## Quick Start (LOCAL - No API Key)
 
-**Recommended for Claude Code Max users:**
+**Recommended for Zhipu AI users:**
 
 ```bash
 # Option 1: Standalone enhancement
@@ -35,13 +35,13 @@ python3 cli/doc_scraper.py --config configs/steam-inventory.json --enhance-local
 
 **What happens:**
 1. Opens new terminal window
-2. Runs Claude Code with enhancement prompt
-3. Claude analyzes reference files (~15-20K chars)
+2. Runs Zhipu AI with enhancement prompt
+3. Zhipu AI analyzes reference files (~15-20K chars)
 4. Generates enhanced SKILL.md (30-60 seconds)
 5. Terminal auto-closes when done
 
 **Requirements:**
-- Claude Code Max plan (you're already using it!)
+- Zhipu AI API key
 - macOS (auto-launch works) or manual terminal run on other OS
 
 ## API-Based Enhancement (Alternative)
@@ -58,10 +58,14 @@ pip3 install anthropic
 
 ```bash
 # Option 1: Environment variable (recommended)
-export ANTHROPIC_API_KEY=sk-ant-...
+export ZHIPU_API_KEY=your-zhipu-api-key
 
 # Option 2: Pass directly with --api-key
+<<<<<<< Updated upstream
 python3 cli/enhance_skill.py output/react/ --api-key sk-ant-...
+=======
+python3 enhance_skill.py output/react/ --api-key your-zhipu-api-key
+>>>>>>> Stashed changes
 ```
 
 ### Usage
@@ -80,7 +84,7 @@ python3 cli/enhance_skill.py output/react/ --dry-run
 ## What It Does
 
 1. **Reads reference files** (api_reference.md, webapi.md, etc.)
-2. **Sends to Claude** with instructions to:
+2. **Sends to Zhipu AI** with instructions to:
    - Extract 5-10 best code examples
    - Create practical quick reference
    - Write domain-specific "When to Use" triggers
@@ -135,9 +139,13 @@ bool success = SteamInventory()->GetAllItems( &resultHandle );
 
 ### "No API key provided"
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
+export ZHIPU_API_KEY=your-zhipu-api-key
 # or
+<<<<<<< Updated upstream
 python3 cli/enhance_skill.py output/react/ --api-key sk-ant-...
+=======
+python3 enhance_skill.py output/react/ --api-key your-zhipu-api-key
+>>>>>>> Stashed changes
 ```
 
 ### "No reference files found"
@@ -148,7 +156,7 @@ python3 cli/doc_scraper.py --config configs/react.json
 
 ### "anthropic package not installed"
 ```bash
-pip3 install anthropic
+pip3 install openai
 ```
 
 ### Don't like the result?
@@ -185,13 +193,13 @@ The LOCAL enhancement successfully:
 ## Limitations
 
 **LOCAL Enhancement (`enhance_skill_local.py`):**
-- Requires Claude Code Max plan
+- Requires Zhipu AI API key
 - macOS auto-launch only (manual on other OS)
 - Opens new terminal window
 - Takes ~60 seconds
 
 **API Enhancement (`enhance_skill.py`):**
-- Requires Anthropic API key (paid)
+- Requires Zhipu AI API key (paid)
 - Cost: ~$0.15-$0.30 per skill
 - Limited to ~100K tokens of reference input
 
@@ -209,10 +217,10 @@ The LOCAL enhancement successfully:
 | Quick reference | Write yourself | Auto-generated | Auto-generated |
 | Domain guidance | Your knowledge | From docs | From docs |
 | Consistency | Varies | Consistent | Consistent |
-| Cost | Free (your time) | Free (Max plan) | ~$0.20 per skill |
-| Setup | None | None | API key needed |
+| Cost | Free (your time) | Free (with API key) | ~$0.20 per skill |
+| Setup | None | API key needed | API key needed |
 | Quality | High (if expert) | 9/10 | 9/10 |
-| **Recommended?** | For experts only | ✅ **Yes** | If no Max plan |
+| **Recommended?** | For experts only | ✅ **Yes** | If no API key |
 
 ## When to Use
 
@@ -231,7 +239,7 @@ The LOCAL enhancement successfully:
 
 ## Advanced: Customization
 
-To customize how Claude enhances the SKILL.md, edit `enhance_skill.py` and modify the `_build_enhancement_prompt()` method around line 130.
+To customize how Zhipu AI enhances the SKILL.md, edit `enhance_skill.py` and modify the `_build_enhancement_prompt()` method around line 130.
 
 Example customization:
 ```python

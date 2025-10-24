@@ -1,0 +1,29 @@
+{
+  "name": "zhipu_ai_example",
+  "description": "Example configuration for using Zhipu AI API to enhance skills",
+  "base_url": "https://docs.example.com/",
+  "selectors": {
+    "main_content": "article",
+    "title": "h1",
+    "code_blocks": "pre code"
+  },
+  "url_patterns": {
+    "include": ["/docs", "/guide"],
+    "exclude": ["/blog", "/about"]
+  },
+  "categories": {
+    "getting_started": ["intro", "quickstart", "tutorial"],
+    "api": ["api", "reference", "class"],
+    "guides": ["guide", "howto", "example"],
+    "advanced": ["advanced", "performance", "optimization"]
+  },
+  "rate_limit": 0.5,
+  "max_pages": 100,
+  "zhipu_ai_config": {
+    "api_base": "https://open.bigmodel.cn/api/coding/paas/v4",
+    "model": "glm-4.6",
+    "api_key_env": "ZHIPU_API_KEY",
+    "max_tokens": 4096,
+    "temperature": 0.3
+  }
+}
